@@ -1,0 +1,66 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+(program [] ((%c i64)) -> (bool i64)
+  (%c65 (const i64 65))
+  (%c91 (const i64 91))
+  (%c97 (const i64 97))
+  (%c123 (const i64 123))
+  (%c48 (const i64 48))
+  (%c58 (const i64 58))
+  (%c45 (const i64 45))
+  (%c95 (const i64 95))
+  (%c71 (const i64 71))
+  (%c4 (const i64 4))
+  (%t (const bool true))
+  (%f (const bool false))
+  (%z (const i64 0))
+  (%lt65 (prim lt %c %c65))
+  (%ge65 (prim not %lt65))
+  (%lt91 (prim lt %c %c91))
+  (%isUpper (prim and %ge65 %lt91))
+  (%lt97 (prim lt %c %c97))
+  (%ge97 (prim not %lt97))
+  (%lt123 (prim lt %c %c123))
+  (%isLower (prim and %ge97 %lt123))
+  (%lt48 (prim lt %c %c48))
+  (%ge48 (prim not %lt48))
+  (%lt58 (prim lt %c %c58))
+  (%isDigit (prim and %ge48 %lt58))
+  (%isDash (prim eq %c %c45))
+  (%isUnder (prim eq %c %c95))
+  ((%ok %val)
+    (if %isUpper
+      (then
+        (%v (prim sub %c %c65))
+        (results %t %v))
+      (else
+        ((%ok2 %val2)
+          (if %isLower
+            (then
+              (%v (prim sub %c %c71))
+              (results %t %v))
+            (else
+              ((%ok3 %val3)
+                (if %isDigit
+                  (then
+                    (%v (prim add %c %c4))
+                    (results %t %v))
+                  (else
+                    ((%ok4 %val4)
+                      (if %isDash
+                        (then
+                          (%v (const i64 62))
+                          (results %t %v))
+                        (else
+                          ((%ok5 %val5)
+                            (if %isUnder
+                              (then
+                                (%v (const i64 63))
+                                (results %t %v))
+                              (else
+                                (results %f %z))))
+                          (results %ok5 %val5))))
+                    (results %ok4 %val4))))
+              (results %ok3 %val3))))
+        (results %ok2 %val2))))
+  (results %ok %val))

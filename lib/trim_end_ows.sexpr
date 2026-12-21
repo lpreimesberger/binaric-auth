@@ -1,0 +1,31 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+(program [] ((%b bytes) (%end i64)) -> (i64)
+  (%zero (const i64 0))
+  (%sp (const i64 32))
+  (%ht (const i64 9))
+  (%one (const i64 1))
+  (%ef
+    (theta ((%e i64 %end))
+      (%e_gt0 (prim lt %zero %e))
+      (%e3
+        (if %e_gt0
+          (then
+            (%em1 (prim sub %e %one))
+            ((%ok %c) (prim bytes_at %b %em1))
+            (%is_sp (prim eq %c %sp))
+            (%is_ht (prim eq %c %ht))
+            (%is_ows (prim or %is_sp %is_ht))
+            (%e2 (select %is_ows %em1 %e))
+            (results %e2))
+          (else
+            (results %e))))
+      (%e3_gt0 (prim lt %zero %e3))
+      (%em1b (prim sub %e3 %one))
+      ((%okc %cc) (prim bytes_at %b %em1b))
+      (%issp (prim eq %cc %sp))
+      (%isht (prim eq %cc %ht))
+      (%isows (prim or %issp %isht))
+      (%cont (prim and %e3_gt0 %isows))
+      (results %cont %e3)))
+  (results %ef))

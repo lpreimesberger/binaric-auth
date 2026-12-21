@@ -1,0 +1,10 @@
+{
+  "region_args": {
+    "0:0": "%b64u"
+  },
+  "node_outputs": {
+    "0:0": "%b",
+    "1:0": "%res_ok",
+    "1:1": "%res_bytes"
+  }
+}

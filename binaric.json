@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "name": "binaric-auth",
+  "license": "MIT",
+  "copyright": ["Copyright (c) 2026 Creative Artistic Technology Camp"],
+  "store": ".binaric",
+  "roots": {
+    "base64url_encode": "base64url_encode",
+    "base64url_decode": "base64url_decode",
+    "bearer_token_parse": "bearer_token_parse",
+    "basic_auth_parse": "basic_auth_parse",
+    "jwt_decode_parts": "jwt_decode_parts",
+    "jwt_signing_input": "jwt_signing_input",
+    "jwt_check_time": "jwt_check_time",
+    "jwt_sign_hs256": "jwt_sign_hs256",
+    "jwt_verify_hs256": "jwt_verify_hs256",
+    "jwt_sign_eddsa": "jwt_sign_eddsa",
+    "jwt_verify_eddsa": "jwt_verify_eddsa"
+  },
+  "targets": {
+    "binaric-auth-pure": {
+      "kind": "bundle",
+      "roots": [
+        "base64url_encode",
+        "base64url_decode",
+        "bearer_token_parse",
+        "basic_auth_parse",
+        "jwt_decode_parts",
+        "jwt_signing_input",
+        "jwt_check_time"
+      ],
+      "out": "dist/binaric-auth-pure.bnr",
+      "deny_effects": ["io", "kv", "secret", "clock", "http", "fs", "net", "crypto", "hw", "raw", "sched", "proc", "env"]
+    },
+    "binaric-auth-crypto": {
+      "kind": "bundle",
+      "roots": [
+        "jwt_sign_hs256",
+        "jwt_verify_hs256",
+        "jwt_sign_eddsa",
+        "jwt_verify_eddsa"
+      ],
+      "out": "dist/binaric-auth-crypto.bnr"
+    }
+  },
+  "tests": [
+    { "name": "t_b64u_encode", "root": "test_b64u_encode", "expect_bool": true },
+    { "name": "t_b64u_decode", "root": "test_b64u_decode", "expect_bool": true },
+    { "name": "t_bearer", "root": "test_bearer", "expect_bool": true },
+    { "name": "t_basic", "root": "test_basic", "expect_bool": true },
+    { "name": "t_jwt_parts", "root": "test_jwt_parts", "expect_bool": true },
+    { "name": "t_jwt_time", "root": "test_jwt_time", "expect_bool": true }
+  ]
+}

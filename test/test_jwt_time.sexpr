@@ -1,0 +1,46 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+(program [] () -> (bool)
+  (%t (const bool true))
+  (%f (const bool false))
+  (%c0 (const i64 0))
+  (%c5 (const i64 5))
+  (%c10 (const i64 10))
+  (%c89 (const i64 89))
+  (%c90 (const i64 90))
+  (%c100 (const i64 100))
+  (%c195 (const i64 195))
+  (%c200 (const i64 200))
+  (%c205 (const i64 205))
+  (%cneg1 (const i64 -1))
+  (%max (const i64 9223372036854775807))
+  (%min (const i64 -9223372036854775808))
+  ; now==nbf boundary: valid
+  (%r0 (call @jwt_check_time %c100 %c100 %t %c200 %t %c0))
+  ; now==exp boundary: expired
+  (%r1 (call @jwt_check_time %c200 %c100 %t %c200 %t %c0))
+  (%n1 (prim not %r1))
+  ; leeway positive
+  (%r2 (call @jwt_check_time %c195 %c100 %t %c200 %t %c5))
+  (%r3 (call @jwt_check_time %c205 %c100 %t %c200 %t %c5))
+  (%n3 (prim not %r3))
+  ; nbf with leeway
+  (%r4 (call @jwt_check_time %c90 %c100 %t %c200 %f %c10))
+  (%r5 (call @jwt_check_time %c89 %c100 %t %c200 %f %c10))
+  (%n5 (prim not %r5))
+  ; negative leeway rejected
+  (%r6 (call @jwt_check_time %c100 %c100 %t %c200 %t %cneg1))
+  (%n6 (prim not %r6))
+  ; i64::MAX overflow safety
+  (%r7 (call @jwt_check_time %max %max %t %max %t %c5))
+  ; i64::MIN
+  (%r8 (call @jwt_check_time %min %min %t %min %t %c5))
+  (%a (prim and %r0 %n1))
+  (%b (prim and %a %r2))
+  (%cc (prim and %b %n3))
+  (%dd (prim and %cc %r4))
+  (%ee (prim and %dd %n5))
+  (%ff (prim and %ee %n6))
+  (%gg (prim and %ff %r7))
+  (%res (prim and %gg %r8))
+  (results %res))

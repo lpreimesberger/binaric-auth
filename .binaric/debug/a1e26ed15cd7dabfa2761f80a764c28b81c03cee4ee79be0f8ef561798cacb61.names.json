@@ -1,0 +1,43 @@
+{
+  "region_args": {
+    "0:0": "%now",
+    "0:1": "%nbf",
+    "0:2": "%has_nbf",
+    "0:3": "%exp",
+    "0:4": "%has_exp",
+    "0:5": "%leeway",
+    "10:0": "%leeway",
+    "10:1": "%now",
+    "10:2": "%nbf",
+    "10:3": "%has_nbf",
+    "10:4": "%exp",
+    "10:5": "%has_exp",
+    "1:0": "%leeway",
+    "1:1": "%now",
+    "1:2": "%nbf",
+    "1:3": "%has_nbf",
+    "1:4": "%exp",
+    "1:5": "%has_exp"
+  },
+  "node_outputs": {
+    "0:0": "%zero",
+    "10:0": "%nbf_over",
+    "11:0": "%exp_over",
+    "12:0": "%nbf_ge",
+    "13:0": "%nbf_computed",
+    "14:0": "%nbf_ok",
+    "15:0": "%exp_computed",
+    "16:0": "%exp_ok",
+    "17:0": "%res2",
+    "18:0": "%f",
+    "1:0": "%bad",
+    "2:0": "%res",
+    "3:0": "%max",
+    "4:0": "%t",
+    "5:0": "%now_plus_l",
+    "6:0": "%exp_plus_l",
+    "7:0": "%max_minus_l",
+    "8:0": "%now_lt_exp",
+    "9:0": "%sum_lt_nbf"
+  }
+}

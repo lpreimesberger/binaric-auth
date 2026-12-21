@@ -1,0 +1,28 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+(program [] ((%now i64) (%nbf i64) (%has_nbf bool) (%exp i64) (%has_exp bool) (%leeway i64)) -> (bool)
+  (%zero (const i64 0))
+  (%bad (prim lt %leeway %zero))
+  (%res
+    (if %bad
+      (then
+        (%f (const bool false))
+        (results %f))
+      (else
+        (%max (const i64 9223372036854775807))
+        (%t (const bool true))
+        (%max_minus_l (prim sub %max %leeway))
+        (%nbf_over (prim lt %max_minus_l %now))
+        (%now_plus_l (prim add %now %leeway))
+        (%sum_lt_nbf (prim lt %now_plus_l %nbf))
+        (%nbf_ge (prim not %sum_lt_nbf))
+        (%nbf_computed (select %nbf_over %t %nbf_ge))
+        (%nbf_ok (select %has_nbf %nbf_computed %t))
+        (%exp_over (prim lt %max_minus_l %exp))
+        (%exp_plus_l (prim add %exp %leeway))
+        (%now_lt_exp (prim lt %now %exp_plus_l))
+        (%exp_computed (select %exp_over %t %now_lt_exp))
+        (%exp_ok (select %has_exp %exp_computed %t))
+        (%res2 (prim and %nbf_ok %exp_ok))
+        (results %res2))))
+  (results %res))

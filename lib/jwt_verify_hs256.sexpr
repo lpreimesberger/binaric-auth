@@ -1,0 +1,15 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+(program [crypto] ((%key (cap key:hmac_sha256)) (%token str)) -> ((cap key:hmac_sha256) bool str)
+  ((%si_ok %si) (call @jwt_signing_input %token))
+  ((%parts_ok %header_json %payload_json %sig) (call @jwt_decode_parts %token))
+  (%siglen (prim bytes_len %sig))
+  (%c32 (const i64 32))
+  (%len_ok (prim eq %siglen %c32))
+  ((%key2 %match) (bedrock hmac_sha256_verify %key %si %sig))
+  (%a (prim and %si_ok %parts_ok))
+  (%b2 (prim and %a %len_ok))
+  (%valid (prim and %b2 %match))
+  (%empty (const str ""))
+  (%out (select %valid %payload_json %empty))
+  (results %key2 %valid %out))

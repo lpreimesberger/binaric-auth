@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+(program [] ((%b64u str)) -> (bool bytes)
+  (%b (prim str_as_bytes %b64u))
+  ((%res_ok %res_bytes) (call @b64u_decode_data %b))
+  (results %res_ok %res_bytes))

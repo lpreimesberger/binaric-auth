@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+(program [] ((%c i64)) -> (i64)
+  (%c65 (const i64 65))
+  (%c91 (const i64 91))
+  (%c32 (const i64 32))
+  (%lt65 (prim lt %c %c65))
+  (%ge65 (prim not %lt65))
+  (%lt91 (prim lt %c %c91))
+  (%isUpper (prim and %ge65 %lt91))
+  (%lower (prim add %c %c32))
+  (%res (select %isUpper %lower %c))
+  (results %res))
