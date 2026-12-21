@@ -77,6 +77,25 @@ The pure bundle denies every effect
 - `jwt_verify_eddsa` checks `pubkey` is 32 bytes, `sig` is 64 bytes, and uses
   `verify_ed25519` directly.
 
+## Published packages
+
+The library ships as two signed packages in one catalog published at
+<https://lpreimesberger.github.io/binaric-auth>. Trust keys are committed in
+[`keys/`](keys/).
+
+| package | effects | bundle id |
+| --- | --- | --- |
+| `binaric-auth-pure` | none (pure) | `c43e676dc0556985a07dc1d5561a25c6151ecdd99fd1ae6e52eed02689d817be` |
+| `binaric-auth-crypto` | `crypto` | `81b3ea5efcfa440df5a8bb305cce525f3d6f49e1a85a9893f5984bffee751f59` |
+
+Both records are `seq` 1, license `MIT`, author fingerprint
+`d330227ca04ca3303d74d0ba31b67f207725f0b8c671b6077db85fb6a218e023`.
+
+```sh
+binaric pkg search --index https://lpreimesberger.github.io/binaric-auth \
+  --trust keys/catalog.bpub.json
+```
+
 ## Build & test
 
 ```sh
